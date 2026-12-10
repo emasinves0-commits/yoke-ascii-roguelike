@@ -4,7 +4,7 @@
 - Fee: GRATIS, re-verified via VPS fee-check this session (200, entry_fee_usd null).
 - Final title: **YOKE — drop the pack and you're quiet, keep it and you're armored: every kilo buys armor and sells stealth across 9 regions, 14 gear pieces, 6 beast kinds, 3 quests, while Corv counts five turns to steal a dropped pack**
 - Repo: https://github.com/emasinves0-commits/yoke-ascii-roguelike (public, created 2026-12-10T17:41Z, after opening 16:06Z)
-- HEAD (verified via connector list_commits): `19e3efae5e8359316771b3d2c72322203b97d63f`
+- HEAD (verified via connector list_commits): `2c7127208bdd37a3358839c55617f409b33219dd (game commit 19e3efae + this report)`
 - Builder session (finisher): `0d42dfc5-4710-408f-adf6-db93c1c9bac1` (this session; original builder 28355ae0 cancelled). Bundle must include the original build session + this finisher session — parent lane.
 - Status: BUILD-READY, awaiting parent bundle + submit. NOT bundled/submitted by builder.
 
