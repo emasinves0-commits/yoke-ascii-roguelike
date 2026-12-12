@@ -27,3 +27,28 @@
 - VM egress to api.github.com died mid-session (curl 000); text files pushed via GitHub connector `push-files` (20 files, commit above, sync record at ~/workspace/makefun/mountain-build.muse-github-snapshot-sync.json).
 - Pending (egress-dependent, cosmetic for grading but wanted): repo About homepage=bounty URL + topic `makefun`; PNG screenshots into repo (connector push is UTF-8-only). Retry via github_pat_curl.py when egress returns; bundle itself uses local out/.
 - Local build dir: ~/workspace/makefun/mountain-build (out/ regenerated fresh). Kit: ~/workspace/makefun/mountain-kit/.
+
+## Revision v2 (12 Dec 2026, after R1 rank 7404/7490, score n/a)
+
+- Diagnosis (evidence, not guess): the v1 `main.ts` hand-wrote a custom
+  `dossier.json` and never called `buildDossier`. RULES: the gate
+  rebuilds the dossier with the kit library and compares byte for
+  byte (`dossier_matches`); only a valid entry goes before the judge.
+  So the submitted entry was invalid, never judged, and ranked at the
+  bottom with score n/a — the same n/a as its generic-title neighbours.
+- Fix 1 (the gate): `main.ts` now follows the kit starter — copy
+  `game/` + `screenshots/`, then `buildDossier(out, caps)` from
+  `vendor/makefun-game.ts`. Verified: node and bun produce identical
+  `out/`; dossier has cover/images/schema/text (4 images); kit check
+  5 passed, 1 failed = transcripts_present (parent bundle lane).
+- Fix 2 (legibility at sheet size): `game/src/render.js` rebuilt —
+  bright saturated ASCII zoom (26px tiles, no black fog void), the
+  ordinary encounter as three giant priced choice cards, and the pack
+  card names Corv + his 5-turn steal timer on the cover frame. Quest,
+  true clue, 9-region route, pack kg/noise/armor/gear weights in
+  16-30px type. Rules unchanged; sim still 9/12 wins; 4 screenshots
+  regenerated (all <=256 KiB, 1280x720).
+- Title unchanged: YOKE — drop the pack and you are quiet, keep it and
+  you are armored: every kilo buys armor, sells stealth across 9
+  regions, 14 gear, 6 beasts, 3 quests, while Corv counts five turns
+  to steal it.
