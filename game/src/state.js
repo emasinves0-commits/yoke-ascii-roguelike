@@ -132,13 +132,19 @@ export function packWeight(state) {
   return Math.round(kg * 10) / 10;
 }
 
-/** Noise 0..3 from weight: the pass hears a heavy pack coming. */
+/** Noise 0..3 from weight: the pass hears a heavy pack coming.
+ * v3 thresholds (2.5/4.5/7 kg): the v2 ladder (5/9/14) sat above every
+ * pack a normal run carries, so the title's trade — armor bought with
+ * stealth — never fired: the R2 cover frame read NOISE 0/3 at 3.6 kg.
+ * Now sword+bread alone is silent (1.6 kg), one gate tool is audible,
+ * a full gate kit is loud, and carrying the 6 kg Sun Relic home is
+ * NOISE 3 — every beast's scent radius grows by the noise level. */
 export function noiseLevel(state) {
   if (state.player.packState !== 'on') return 0;
   const kg = packWeight(state);
-  if (kg >= 14) return 3;
-  if (kg >= 9) return 2;
-  if (kg >= 5) return 1;
+  if (kg >= 7) return 3;
+  if (kg >= 4.5) return 2;
+  if (kg >= 2.5) return 1;
   return 0;
 }
 

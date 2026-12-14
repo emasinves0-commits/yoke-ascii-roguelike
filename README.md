@@ -20,7 +20,7 @@ Desktop browser, keyboard turns: WASD / arrows / vi-keys move (bump = strike), `
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts   # copies game/ + screenshots/, writes dossier.json
 ```
 
-Node 22+, standard library only; `main.ts` also runs under bun. The four screenshots are real renders of the game's own code, staged by `?shot=start|cover|return|end` scenes that play the real rules forward with the quest-aware autopilot in `game/src/autopilot.js` (seed `LANTERN-606`).
+Node 22+, standard library only; `main.ts` also runs under bun. The four screenshots are real renders of the game's own code, staged by `?shot=start|cover|return|end` scenes that play the real rules forward with the quest-aware autopilot in `game/src/autopilot.js` (seed `CAIRN-310`).
 
 ## Source layout
 

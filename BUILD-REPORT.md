@@ -52,3 +52,28 @@
   you are armored: every kilo buys armor, sells stealth across 9
   regions, 14 gear, 6 beasts, 3 quests, while Corv counts five turns
   to steal it.
+
+## Revision v3 (14 Dec 2026, after R2 rank 545/8643, score 637412, paid 1)
+
+- Diagnosis: neighbours at ranks 540-550 are generic-titled entries at
+  the same score — the sheet, not the title, was the ceiling. The v2
+  sheet contradicted its own game: cover read Armor 0 / NOISE 0/3 at
+  3.6 kg (noise ladder 5/9/14 kg sat above every normal pack, so the
+  armor-for-stealth trade never fired), the true clue said no gate gear
+  was needed, panel text overlapped/clipped, the return cards priced a
+  red tile that was not on the map (moth at distance 5), and start/end
+  frames were half empty black.
+- Fixes: noise ladder 2.5/4.5/7 kg (state.js — scent radius really
+  grows); staging conditions require armor>=1, noise>=1, gate gear,
+  non-moth close beast, banner on the return frame (shots.js); seed
+  CAIRN-310 found by tools/scan-seeds.mjs (cover: scree-hound strike
+  telegraphed, Pack 10.3 kg, NOISE 3/3, Armor 1, Sun Relic 6 kg aboard;
+  return: THE PASS HAS CHANGED banner over icewall, flank held);
+  render.js: no overlap/clip, cards price only existing choices, name
+  tags on @ and beast, briefing region roster, outcome region stamps +
+  pack manifest; changed-pass banner lasts 12 turns (rules.js).
+- Verified: sim 9/12 wins (unchanged), node + bun entrypoint OK, 4
+  screenshots <=256 KiB at 1280x720, dossier via buildDossier.
+- Gate: GLM vision duel v3 sheet vs v2 sheet, both positions
+  (mountain-v3-duel-r1/r2.out) + strong control; push only on 2-0
+  average margin >=3, else sub-gate package to Tuan.

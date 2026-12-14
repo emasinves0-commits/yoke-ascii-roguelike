@@ -213,7 +213,9 @@ function triggerReturnPhase(state) {
   }
   lines.push('Scree slid across 2 Scree Steps. Beasts hit harder (+1) — the pass remembers.');
   pushLedger(state, 'Scree slide in region 2; beasts +1 damage.');
-  state.banner = { title: 'THE PASS HAS CHANGED', lines, untilTurn: state.turn + 6 };
+  // v3: 12 turns, not 6 — the changed pass is a headline measure and the
+  // player needs time to read the reroute while beasts close in.
+  state.banner = { title: 'THE PASS HAS CHANGED', lines, untilTurn: state.turn + 12 };
   pushLog(state, 'THE PASS HAS CHANGED. ' + lines.join(' '));
 }
 

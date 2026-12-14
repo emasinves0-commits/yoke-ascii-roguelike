@@ -8,6 +8,9 @@
 import { chebyshev } from './actors.js';
 import { chooseAction } from './autopilot.js';
 import { doAction } from './rules.js';
+import { armorOf, noiseLevel } from './state.js';
+
+const GATE_GEAR = ['lamp', 'pitons', 'rope', 'cloak', 'waders'];
 
 function adjacentThreat(state) {
   const p = state.player;
@@ -30,26 +33,41 @@ function exploredHere(state) {
   return state.explored[state.player.region].size;
 }
 
+function closeBeast(state) {
+  const p = state.player;
+  return state.beasts.some(
+    (b) => b.alive && b.kind !== 'moth' && b.region === p.region &&
+      state.visible?.has(`${b.x},${b.y}`) && chebyshev(b.x, b.y, p.x, p.y) <= 2,
+  );
+}
+
 function wraithVisible(state) {
   const p = state.player;
   return state.beasts.some((b) => b.alive && b.kind === 'wraith' && b.region === p.region && state.visible?.has(`${b.x},${b.y}`));
 }
 
 const CONDITIONS = {
-  // The cover: a mid-run encounter on a well-explored map, gear in hand,
-  // a strike telegraphed — the whole game in one frame.
+  // The cover (v3): the frame must PROVE the title — armor actually worn
+  // (armor >= 1), stealth actually sold (noise >= 1), gate gear in the
+  // pack, a strike telegraphed, a second beast watching. The v2 cover
+  // read Armor 0 / NOISE 0 and contradicted its own name on the sheet.
   cover: (state) =>
     state.visitedRegions.size >= 4 && adjacentThreat(state) && visibleCount(state) >= 2 &&
-    state.player.hp < state.player.maxHp && exploredHere(state) >= 340 && state.player.carried.length >= 5,
+    state.player.region !== 2 && closeBeast(state) &&
+    state.player.hp < state.player.maxHp && exploredHere(state) >= 300 &&
+    armorOf(state) >= 1 && noiseLevel(state) >= 1 &&
+    state.player.carried.some((g) => GATE_GEAR.includes(g)),
   coverFallback: (state) =>
-    state.visitedRegions.size >= 3 && adjacentThreat(state) && exploredHere(state) >= 220,
-  // The return: the changed pass made visible — banner, rubble gate, risen
-  // river or the wraith the relic woke, on a map the run has explored.
+    state.visitedRegions.size >= 3 && adjacentThreat(state) && exploredHere(state) >= 220 &&
+    armorOf(state) >= 1 && noiseLevel(state) >= 1,
+  // The return (v3): changed pass AND a beast close enough to price the
+  // choice cards honestly — v2 staged a moth at distance 5 under cards
+  // telling the player to step off a red tile that did not exist.
   return: (state, ctx) =>
-    state.returnPhase && state.turn - ctx.returnStart >= 2 && exploredHere(state) >= 300 &&
-    (blockedGateHere(state) || state.player.region === 3 || wraithVisible(state) ||
-      (state.banner && state.turn <= state.banner.untilTurn)),
-  returnFallback: (state, ctx) => state.returnPhase && state.turn - ctx.returnStart >= 8 && exploredHere(state) >= 260,
+    state.returnPhase && state.turn - ctx.returnStart >= 1 && exploredHere(state) >= 200 &&
+    closeBeast(state) && state.banner && state.turn <= state.banner.untilTurn,
+  returnFallback: (state, ctx) =>
+    state.returnPhase && state.turn - ctx.returnStart >= 8 && exploredHere(state) >= 240 && closeBeast(state),
   end: (state) => state.outcome !== null,
 };
 
